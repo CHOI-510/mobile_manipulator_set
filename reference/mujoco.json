@@ -1,0 +1,36 @@
+{
+  "simulator": "MuJoCo",
+  "trajectory_sha256": "f1d89ec760c3a2fed0520011cb7d6920f132624f4b69fa46f9d8691cb0c27c5e",
+  "episodes": [
+    {
+      "hold_min_rise_m": 0.13824179814436988,
+      "bilateral_during_hold": true,
+      "hold_samples": 1152,
+      "grasp_success": true
+    },
+    {
+      "hold_min_rise_m": 0.13824179814436988,
+      "bilateral_during_hold": true,
+      "hold_samples": 1152,
+      "grasp_success": true
+    },
+    {
+      "hold_min_rise_m": 0.13824179814436988,
+      "bilateral_during_hold": true,
+      "hold_samples": 1152,
+      "grasp_success": true
+    },
+    {
+      "hold_min_rise_m": 0.13824179814436988,
+      "bilateral_during_hold": true,
+      "hold_samples": 1152,
+      "grasp_success": true
+    },
+    {
+      "hold_min_rise_m": 0.13824179814436988,
+      "bilateral_during_hold": true,
+      "hold_samples": 1152,
+      "grasp_success": true
+    }
+  ]
+}

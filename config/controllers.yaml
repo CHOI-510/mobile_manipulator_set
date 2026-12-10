@@ -1,0 +1,50 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    drive_controller:
+      type: diff_drive_controller/DiffDriveController
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+drive_controller:
+  ros__parameters:
+    use_sim_time: true
+    left_wheel_names: [front_left_wheel, rear_left_wheel]
+    right_wheel_names: [front_right_wheel, rear_right_wheel]
+    wheel_separation: 0.551
+    wheel_radius: 0.0759
+    base_frame_id: chassis_link
+    odom_frame_id: odom
+    enable_odom_tf: true
+    cmd_vel_timeout: 0.3
+
+arm_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [ur_shoulder_pan_joint, ur_shoulder_lift_joint, ur_elbow_joint, ur_wrist_1_joint, ur_wrist_2_joint, ur_wrist_3_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 2.0
+      stopped_velocity_tolerance: 0.03
+      ur_shoulder_pan_joint: {goal: 0.015}
+      ur_shoulder_lift_joint: {goal: 0.015}
+      ur_elbow_joint: {goal: 0.015}
+      ur_wrist_1_joint: {goal: 0.015}
+      ur_wrist_2_joint: {goal: 0.015}
+      ur_wrist_3_joint: {goal: 0.015}
+
+gripper_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [gripper_finger_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 2.0
+      gripper_finger_joint: {goal: 0.02}

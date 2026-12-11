@@ -17,6 +17,8 @@ HOLD_S = 1.15
 MIN_RISE = .055
 SCHEMA = 'ridgeback.pick.v1'
 CLOSE = .57
+WHEEL_RADIUS = .0759
+MECANUM_LEVER = .319 + .2755
 
 
 def robot_tree(assets: Path):
@@ -39,8 +41,18 @@ def robot_tree(assets: Path):
     return root
 
 
-def robot_description(assets, controllers, camera_sensor=False):
+def robot_description(assets, controllers, camera_sensor=False, mecanum=False, arm=True):
     root = robot_tree(assets)
+    if not arm:
+        pending = ['ur_base_link']
+        while pending:
+            link = pending.pop()
+            for joint in root.findall('joint'):
+                if joint.find('child').get('link') == link:
+                    root.remove(joint)
+                elif joint.find('parent').get('link') == link:
+                    pending.append(joint.find('child').get('link'))
+            root.remove(root.find(f"./link[@name='{link}']"))
     hardware = ET.SubElement(root, 'ros2_control', name='GazeboSystem', type='system')
     ET.SubElement(ET.SubElement(hardware, 'hardware'), 'plugin').text = 'gz_ros2_control/GazeboSimSystem'
     initial = dict(zip(ARM, HOME))
@@ -56,10 +68,17 @@ def robot_description(assets, controllers, camera_sensor=False):
             ET.SubElement(position, 'param', name='initial_value').text = str(initial[name])
         ET.SubElement(entry, 'state_interface', name='velocity')
 
-    for pad in PADS:
+    for pad in PADS if arm else ():
         link = ET.SubElement(root, 'gazebo', reference=pad)
         for tag, value in [('mu1', '1.8'), ('mu2', '1.8'), ('kp', '100000'), ('kd', '8')]:
             ET.SubElement(link, tag).text = value
+    if mecanum:
+        # The roller-equivalent traction node supplies horizontal forces. Keep
+        # cylinder collisions for vertical support and disable their traction.
+        for wheel in WHEELS:
+            link = ET.SubElement(root, 'gazebo', reference=f'{wheel}_link')
+            ET.SubElement(link, 'mu1').text = '0'
+            ET.SubElement(link, 'mu2').text = '0'
 
     plugin = ET.SubElement(ET.SubElement(root, 'gazebo'), 'plugin',
                            filename='libgz_ros2_control-system.so',
@@ -68,7 +87,7 @@ def robot_description(assets, controllers, camera_sensor=False):
     ET.SubElement(plugin, 'position_proportional_gain').text = '0.20'
     pose_plugin(ET.SubElement(root, 'gazebo'))
 
-    if camera_sensor:
+    if camera_sensor and arm:
         # Gazebo looks along +X; ROS optical looks along +Z.
         sensor = ET.SubElement(ET.SubElement(root, 'gazebo', reference='d455_mount_link'),
                                'sensor', name='d455_rgbd', type='rgbd_camera')
@@ -95,7 +114,7 @@ def pose_plugin(parent):
         ET.SubElement(plugin, name).text = value
 
 
-def workcell(camera_sensor=False):
+def workcell(camera_sensor=False, mecanum=False):
     sdf = ET.Element('sdf', version='1.9')
     world = ET.SubElement(sdf, 'world', name='workcell')
     physics = ET.SubElement(world, 'physics', name='step', type='dart')
@@ -110,6 +129,9 @@ def workcell(camera_sensor=False):
                                name=f'gz::sim::systems::{name}')
         if name == 'Sensors':
             ET.SubElement(system, 'render_engine').text = 'ogre2'
+    if mecanum:
+        ET.SubElement(world, 'plugin', filename='gz-sim-apply-link-wrench-system',
+                      name='gz::sim::systems::ApplyLinkWrench')
     sun = ET.SubElement(world, 'light', name='sun', type='directional')
     ET.SubElement(sun, 'pose').text = '0 0 5 0 0 0'
     ET.SubElement(sun, 'direction').text = '-.4 .2 -1'
@@ -146,6 +168,12 @@ def workcell(camera_sensor=False):
             ET.SubElement(contact, 'collision').text = 'part'
             ET.SubElement(contact, 'topic').text = '/ridgeback/part_contacts'
             pose_plugin(model)
+        elif name == 'bench' and mecanum:
+            sensor = ET.SubElement(link, 'sensor', name='bench_contacts', type='contact')
+            ET.SubElement(sensor, 'always_on').text = 'true'
+            contact = ET.SubElement(sensor, 'contact')
+            ET.SubElement(contact, 'collision').text = 'bench'
+            ET.SubElement(contact, 'topic').text = '/ridgeback/bench_contacts'
     return ET.tostring(sdf, encoding='unicode')
 
 

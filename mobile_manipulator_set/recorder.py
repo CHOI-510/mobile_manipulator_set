@@ -61,6 +61,7 @@ class Recorder(Node):
         self.phase = None
         self.origin = 0.
         self.base = None
+        self.check_operation = None
         self.create_subscription(JointState, '/joint_states', self.on_joints, 20)
         for name in ('ridgeback', 'part'):
             self.create_subscription(TFMessage, f'/model/{name}/pose', self.on_pose, 20)
@@ -108,7 +109,11 @@ class Recorder(Node):
 
     def wait(self, condition, label, timeout=40):
         deadline = time.monotonic() + timeout
-        while not condition():
+        while True:
+            if self.check_operation is not None:
+                self.check_operation()
+            if condition():
+                return
             if time.monotonic() >= deadline:
                 raise RuntimeError(f'timed out waiting for {label}')
             self.spin()
@@ -118,16 +123,16 @@ class Recorder(Node):
         self.wait(lambda: self.now() >= end, 'simulation clock')
 
     def request(self, client, request):
-        if not client.wait_for_service(timeout_sec=30):
-            raise RuntimeError(f'missing service {client.srv_name}')
+        self.wait(client.service_is_ready, f'service {client.srv_name}', timeout=30)
         future = client.call_async(request)
         self.wait(future.done, client.srv_name)
         return future.result()
 
-    def velocity(self, linear=0., angular=0.):
+    def velocity(self, linear=0., angular=0., lateral=0.):
         msg = TwistStamped()
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.twist.linear.x = linear
+        msg.twist.linear.y = lateral
         msg.twist.angular.z = angular
         self.drive.publish(msg)
 
@@ -227,15 +232,18 @@ class Recorder(Node):
         spec.group_name, spec.pipeline_id = group, 'ompl'
         spec.allowed_planning_time, spec.num_planning_attempts = 5., 2
         spec.max_velocity_scaling_factor = spec.max_acceleration_scaling_factor = .35
-        self.start_state(spec.start_state)
         spec.goal_constraints = [Constraints(joint_constraints=[
             JointConstraint(joint_name=name, position=value, tolerance_above=.0001,
                             tolerance_below=.0001, weight=1.) for name, value in goals.items()
         ])]
-        response = self.request(self.plan_client, request).motion_plan_response
-        if response.error_code.val != 1:
-            raise RuntimeError(f'MoveIt {group} plan failed with {response.error_code.val}')
-        return response.trajectory.joint_trajectory
+        # A sampled path may pass planning and then fail validation after time
+        # parameterization. Replan from the current state before moving.
+        for _ in range(3):
+            self.start_state(spec.start_state)
+            response = self.request(self.plan_client, request).motion_plan_response
+            if response.error_code.val == 1:
+                return response.trajectory.joint_trajectory
+        raise RuntimeError(f'MoveIt {group} plan failed with {response.error_code.val}')
 
     def cartesian(self, target):
         request = GetCartesianPath.Request()
@@ -262,15 +270,32 @@ class Recorder(Node):
         if len(trajectory.points) < 2 or seconds(trajectory.points[-1].time_from_start) <= 0.:
             raise RuntimeError(f'{group} trajectory has no timed motion')
         client = self.controllers[group]
-        if not client.wait_for_server(timeout_sec=20):
-            raise RuntimeError(f'{group} controller unavailable')
+        self.wait(client.server_is_ready, f'{group} controller', timeout=20)
         trajectory.header.stamp = (self.get_clock().now() + Duration(seconds=.2)).to_msg()
         goal = FollowJointTrajectory.Goal(trajectory=trajectory)
         if close:
             # Object contact can mechanically block the free-space closing target.
             goal.goal_tolerance = [JointTolerance(name=GRIP, position=-1.)]
         future = client.send_goal_async(goal)
-        self.wait(future.done, f'{group} goal acceptance')
+        try:
+            self.wait(future.done, f'{group} goal acceptance')
+        except RuntimeError:
+            guard, self.check_operation = self.check_operation, None
+            try:
+                self.wait(future.done, f'{group} late goal acceptance', timeout=3)
+                handle = future.result()
+                if handle.accepted:
+                    cancellation = handle.cancel_goal_async()
+                    self.wait(cancellation.done, f'{group} late goal cancellation', timeout=3)
+            except RuntimeError:
+                def cancel_late(result):
+                    late = result.result()
+                    if late.accepted:
+                        late.cancel_goal_async()
+                future.add_done_callback(cancel_late)
+            finally:
+                self.check_operation = guard
+            raise
         handle = future.result()
         if not handle.accepted:
             raise RuntimeError(f'{group} controller rejected trajectory')
@@ -281,7 +306,11 @@ class Recorder(Node):
             self.wait(future.done, f'{group} action result', timeout=90)
         except RuntimeError:
             cancel = handle.cancel_goal_async()
-            self.wait(cancel.done, f'{group} goal cancellation', timeout=5)
+            guard, self.check_operation = self.check_operation, None
+            try:
+                self.wait(cancel.done, f'{group} goal cancellation', timeout=5)
+            finally:
+                self.check_operation = guard
             raise
         outcome = future.result()
         if outcome.status != GoalStatus.STATUS_SUCCEEDED or outcome.result.error_code != 0:

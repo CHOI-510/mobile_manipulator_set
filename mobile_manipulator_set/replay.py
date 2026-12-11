@@ -13,6 +13,15 @@ import numpy as np
 from .model import ARM, GRIP, MIN_RISE, PADS, PART_SIZE, SCHEMA, TABLE_CENTER, TABLE_SIZE, robot_tree
 
 
+def default_assets():
+    source = Path(__file__).resolve().parents[1] / 'assets'
+    if source.is_dir():
+        return source
+    from ament_index_python.packages import get_package_share_path
+
+    return get_package_share_path('mobile_manipulator_set') / 'assets'
+
+
 def values(sequence):
     return ' '.join(str(float(value)) for value in sequence)
 
@@ -277,24 +286,38 @@ class Replay:
         hold = self.command['hold_start_s']
         end = hold + self.command['hold_duration_s']
         height, bilateral, count = math.inf, True, 0
+        lifted, dropped = False, False
+        unexpected = set()
         while self.data.time < end:
             self.step()
+            rise = self.data.xpos[self.part_id, 2] - self.initial_height
+            lifted |= rise >= MIN_RISE
+            dropped |= lifted and rise < .02
+            for contact in self.data.contact:
+                a, b = contact.geom1, contact.geom2
+                if self.part_geom in (a, b):
+                    peer = b if a == self.part_geom else a
+                    name = self.model.geom(peer).name
+                    if peer not in self.pad_geoms and name != 'bench' and not name.startswith('gripper_'):
+                        unexpected.add(name)
             if viewer is not None and round(self.data.time / self.model.opt.timestep) % 16 == 0:
                 if not viewer.is_running():
                     raise RuntimeError('viewer closed before the replay completed')
                 viewer.sync()
             if self.data.time >= hold:
-                height = min(height, self.data.xpos[self.part_id, 2] - self.initial_height)
+                height = min(height, rise)
                 bilateral = bilateral and self.bilateral()
                 count += 1
         return {'hold_min_rise_m': float(height), 'bilateral_during_hold': bilateral,
-                'hold_samples': count, 'grasp_success': bool(bilateral and height >= MIN_RISE and count)}
+                'hold_samples': count, 'grasp_success': bool(bilateral and height >= MIN_RISE and count),
+                'unexpected_part_contact_geoms': sorted(unexpected), 'part_dropped': bool(dropped),
+                'simulation_duration_s': float(self.data.time)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('trajectory', type=Path)
-    parser.add_argument('--assets', type=Path, default=Path(__file__).resolve().parents[1] / 'assets')
+    parser.add_argument('--assets', type=Path)
     parser.add_argument('--episodes', type=int, default=1)
     parser.add_argument('--viewer', action='store_true')
     parser.add_argument('--report', type=Path)
@@ -302,7 +325,7 @@ def main():
     if args.episodes < 1:
         parser.error('--episodes must be positive')
     command, digest = load_command(args.trajectory)
-    replay = Replay(args.assets, command)
+    replay = Replay(args.assets or default_assets(), command)
     results = []
     if args.viewer:
         from mujoco.viewer import launch_passive

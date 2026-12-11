@@ -1,0 +1,2208 @@
+{
+  "run_date": "2026-12-11",
+  "environment": {
+    "ros": "Jazzy",
+    "gazebo": "Harmonic",
+    "nav2": "1.3.14",
+    "mujoco": "3.17.0",
+    "gymnasium": "1.4.0"
+  },
+  "gazebo_legacy": {
+    "simulator": "Gazebo",
+    "stage": "complete",
+    "trajectory_complete": true,
+    "grasp_success": true,
+    "initial_base_pose": [
+      -0.5999999956828029,
+      1.8889078273490691e-10,
+      0.025899078359724007,
+      -4.365342429134259e-09,
+      8.334364803762832e-08,
+      -5.7591061083334676e-11,
+      0.9999999999999966
+    ],
+    "parked_base_pose": [
+      -0.007873081309606103,
+      8.344408650886411e-11,
+      0.02589992463876443,
+      -4.4335451085195574e-09,
+      8.4604926549012e-08,
+      -2.0017942918300104e-10,
+      0.9999999999999964
+    ],
+    "hold_min_rise_m": 0.13928025807207334,
+    "hold_span_s": 1.1400000000000006,
+    "max_pose_gap_s": 0.010000000000005116,
+    "bilateral_during_hold": true,
+    "base_drift_m": 5.5474516669303855e-05,
+    "trajectory_sha256": "c39aec2ffcd25289ea0792c91203428fba4abf99676316ea1788f699779a474b"
+  },
+  "gazebo_mujoco_same_input": {
+    "trajectory_sha256": "c39aec2ffcd25289ea0792c91203428fba4abf99676316ea1788f699779a474b",
+    "matching_input": true,
+    "gazebo_min_rise_m": 0.13928025807207334,
+    "gazebo_bilateral": true,
+    "mujoco_min_rise_m": 0.13824309432491444,
+    "mujoco_all_bilateral": true,
+    "mujoco_successes": 5,
+    "mujoco_episodes": 5
+  },
+  "d455_topics": {
+    "camera_info": {
+      "frame": "d455_camera_optical_frame",
+      "width": 640,
+      "height": 480,
+      "encoding": null
+    },
+    "depth_image": {
+      "frame": "d455_camera_optical_frame",
+      "width": 640,
+      "height": 480,
+      "encoding": "32FC1"
+    },
+    "image": {
+      "frame": "d455_camera_optical_frame",
+      "width": 640,
+      "height": 480,
+      "encoding": "rgb8"
+    }
+  },
+  "mecanum_drive_probe": [
+    {
+      "motion": "forward",
+      "actual_delta_xy_yaw": [
+        0.11304052192566205,
+        7.924975466058266e-06,
+        2.6731551743659667e-05
+      ],
+      "odom_delta_xy_yaw": [
+        0.14784000000001774,
+        3.240672608193476e-18,
+        -4.67100068599479e-18
+      ],
+      "odom_axis_error": 0.03479947807435568,
+      "odom_tf": true,
+      "stopped": true,
+      "passed": true
+    },
+    {
+      "motion": "reverse",
+      "actual_delta_xy_yaw": [
+        -0.14168183548518917,
+        1.3340958104586936e-05,
+        -4.192380012831768e-05
+      ],
+      "odom_delta_xy_yaw": [
+        -0.15024000000000048,
+        1.226307791599369e-15,
+        -2.011923317457357e-15
+      ],
+      "odom_axis_error": 0.008558164514811312,
+      "odom_tf": true,
+      "stopped": true,
+      "passed": true
+    },
+    {
+      "motion": "strafe_left",
+      "actual_delta_xy_yaw": [
+        -0.002501654246255271,
+        0.14260108328714854,
+        -0.00015350634121830841
+      ],
+      "odom_delta_xy_yaw": [
+        -4.774548485555827e-16,
+        0.14880000000000007,
+        8.919522719306134e-17
+      ],
+      "odom_axis_error": 0.006198916712851527,
+      "odom_tf": true,
+      "stopped": true,
+      "passed": true
+    },
+    {
+      "motion": "strafe_right",
+      "actual_delta_xy_yaw": [
+        8.773871223918743e-05,
+        -0.14573481685571046,
+        0.0001981933620992998
+      ],
+      "odom_delta_xy_yaw": [
+        -3.2910645632521373e-16,
+        -0.1516800000000001,
+        -2.8202975691290054e-17
+      ],
+      "odom_axis_error": 0.005945183144289629,
+      "odom_tf": true,
+      "stopped": true,
+      "passed": true
+    },
+    {
+      "motion": "rotate",
+      "actual_delta_xy_yaw": [
+        0.0001586273890636844,
+        0.000448737398826836,
+        0.37792507627555627
+      ],
+      "odom_delta_xy_yaw": [
+        0.0,
+        0.0,
+        0.3750000000000002
+      ],
+      "odom_axis_error": 0.002925076275556049,
+      "odom_tf": true,
+      "stopped": true,
+      "passed": true
+    }
+  ],
+  "nav2_integration": {
+    "scenario": "normal",
+    "mode": "integrated",
+    "expected_result": "success",
+    "result": "success",
+    "passed": true,
+    "wall_duration_s": 70.24053798500063,
+    "parking_error_m": 0.009299780465768827,
+    "drive_stopped": true,
+    "unexpected_part_contact_pairs": 2,
+    "part_dropped": false,
+    "steps": {
+      "move": {
+        "operation": "move",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 8.001848189000157,
+        "parking_error_m": 0.009299780465768827,
+        "parking_yaw_error_rad": -0.005931029124896027,
+        "drive_stopped": true,
+        "action_status": 4,
+        "action_success": true
+      },
+      "detect_frame": "map",
+      "pick": {
+        "operation": "pick",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 37.59717500499937,
+        "unexpected_part_contact_pairs": 2,
+        "unexpected_part_contacts": [
+          [
+            "part::link::part",
+            "ridgeback::gripper_left_inner_finger::gripper_left_inner_finger_collision"
+          ],
+          [
+            "part::link::part",
+            "ridgeback::gripper_right_inner_finger::gripper_right_inner_finger_collision"
+          ]
+        ],
+        "part_dropped": false,
+        "action_status": 4,
+        "action_success": true
+      },
+      "place": {
+        "operation": "place",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 24.06978366600015,
+        "unexpected_part_contact_pairs": 2,
+        "unexpected_part_contacts": [
+          [
+            "part::link::part",
+            "ridgeback::gripper_left_inner_finger::gripper_left_inner_finger_collision"
+          ],
+          [
+            "part::link::part",
+            "ridgeback::gripper_right_inner_finger::gripper_right_inner_finger_collision"
+          ]
+        ],
+        "part_dropped": false,
+        "placement_error_m": 0.0002460309085731529,
+        "action_status": 4,
+        "action_success": true
+      }
+    },
+    "stages": [
+      "starting",
+      "nav2_staging",
+      "precision_parking",
+      "finished",
+      "starting",
+      "pregrasp",
+      "approach",
+      "close",
+      "lift",
+      "finished",
+      "starting",
+      "transfer",
+      "lower",
+      "release",
+      "retreat",
+      "finished"
+    ]
+  },
+  "parked_arm": {
+    "scenario": "normal",
+    "mode": "arm",
+    "expected_result": "success",
+    "result": "success",
+    "passed": true,
+    "wall_duration_s": 109.50725120700008,
+    "parking_error_m": null,
+    "drive_stopped": null,
+    "unexpected_part_contact_pairs": 0,
+    "robot_bench_contact_pairs": 0,
+    "part_dropped": false,
+    "steps": {
+      "detect_frame": "map",
+      "pick": {
+        "operation": "pick",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 57.57823477199963,
+        "unexpected_part_contact_pairs": 0,
+        "unexpected_part_contacts": [],
+        "part_dropped": false,
+        "grasp_min_rise_m": 0.13968028270846788,
+        "grasp_samples": 37,
+        "bilateral_grasp_samples": 35,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      },
+      "place": {
+        "operation": "place",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 51.856063097000515,
+        "unexpected_part_contact_pairs": 0,
+        "unexpected_part_contacts": [],
+        "part_dropped": false,
+        "grasp_min_rise_m": 0.13968028270846788,
+        "grasp_samples": 37,
+        "bilateral_grasp_samples": 35,
+        "placement_error_m": 0.00022373427233226997,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      }
+    },
+    "stages": [
+      "starting",
+      "pregrasp",
+      "approach",
+      "close",
+      "lift",
+      "finished",
+      "starting",
+      "transfer",
+      "lower",
+      "release",
+      "retreat",
+      "finished"
+    ]
+  },
+  "ground_truth_integration": {
+    "scenario": "normal",
+    "mode": "integrated",
+    "expected_result": "success",
+    "result": "success",
+    "passed": true,
+    "wall_duration_s": 135.72823033799978,
+    "parking_error_m": 0.011040070285178033,
+    "drive_stopped": true,
+    "unexpected_part_contact_pairs": 0,
+    "robot_bench_contact_pairs": 0,
+    "part_dropped": false,
+    "steps": {
+      "move": {
+        "operation": "move",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 11.204848125000353,
+        "parking_error_m": 0.011040070285178033,
+        "parking_yaw_error_rad": 0.000527139250591288,
+        "drive_stopped": true,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      },
+      "detect_frame": "map",
+      "pick": {
+        "operation": "pick",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 59.753569231001165,
+        "unexpected_part_contact_pairs": 0,
+        "unexpected_part_contacts": [],
+        "part_dropped": false,
+        "grasp_min_rise_m": 0.13944488211903217,
+        "grasp_samples": 37,
+        "bilateral_grasp_samples": 37,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      },
+      "place": {
+        "operation": "place",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "ground_truth",
+        "wall_duration_s": 57.83665344399924,
+        "unexpected_part_contact_pairs": 0,
+        "unexpected_part_contacts": [],
+        "part_dropped": false,
+        "grasp_min_rise_m": 0.13944488211903217,
+        "grasp_samples": 37,
+        "bilateral_grasp_samples": 37,
+        "placement_error_m": 0.0003304221605379146,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      }
+    },
+    "stages": [
+      "starting",
+      "precision_parking",
+      "finished",
+      "starting",
+      "pregrasp",
+      "approach",
+      "close",
+      "lift",
+      "finished",
+      "starting",
+      "transfer",
+      "lower",
+      "release",
+      "retreat",
+      "finished"
+    ]
+  },
+  "injected_failures": {
+    "detection": {
+      "scenario": "detect_failure",
+      "mode": "integrated",
+      "expected_result": "detect_failed",
+      "result": "detect_failed",
+      "passed": true,
+      "wall_duration_s": 18.171895536999727,
+      "parking_error_m": 0.011111660877037204,
+      "drive_stopped": true,
+      "unexpected_part_contact_pairs": null,
+      "robot_bench_contact_pairs": 0,
+      "part_dropped": null,
+      "seed": 100,
+      "attempts": [
+        {
+          "directory": "attempt-1",
+          "ros_domain": 142,
+          "result": "detect_failed"
+        }
+      ],
+      "steps": {
+        "move": {
+          "operation": "move",
+          "stage": "finished",
+          "code": "success",
+          "vision_backend": "ground_truth",
+          "wall_duration_s": 16.323962357999335,
+          "parking_error_m": 0.011111660877037204,
+          "parking_yaw_error_rad": 0.00047173123028214554,
+          "drive_stopped": true,
+          "robot_bench_contact_pairs": 0,
+          "action_status": 4,
+          "action_success": true
+        }
+      },
+      "stages": [
+        "starting",
+        "precision_parking",
+        "finished"
+      ]
+    },
+    "grasp": {
+      "scenario": "grasp_failure",
+      "mode": "integrated",
+      "expected_result": "grasp_failed",
+      "result": "grasp_failed",
+      "passed": true,
+      "wall_duration_s": 80.08145443699868,
+      "parking_error_m": 0.012478923902379908,
+      "drive_stopped": true,
+      "unexpected_part_contact_pairs": 0,
+      "robot_bench_contact_pairs": 2,
+      "part_dropped": false,
+      "seed": 100,
+      "attempts": [
+        {
+          "directory": "attempt-1",
+          "ros_domain": 153,
+          "result": "grasp_failed"
+        }
+      ],
+      "steps": {
+        "move": {
+          "operation": "move",
+          "stage": "finished",
+          "code": "success",
+          "vision_backend": "ground_truth",
+          "wall_duration_s": 17.020592584998667,
+          "parking_error_m": 0.012478923902379908,
+          "parking_yaw_error_rad": 0.00043119950559917863,
+          "drive_stopped": true,
+          "robot_bench_contact_pairs": 0,
+          "action_status": 4,
+          "action_success": true
+        },
+        "detect_frame": "map",
+        "detect_pose_xyzw": [
+          0.91,
+          0.12,
+          0.7899998842149905,
+          -2.7735412677875506e-18,
+          7.56502113653789e-18,
+          -3.4087210725501496e-18,
+          1.0
+        ],
+        "pick": {
+          "operation": "pick",
+          "stage": "finished",
+          "code": "grasp_failed",
+          "vision_backend": "ground_truth",
+          "wall_duration_s": 62.65831709500162,
+          "detail": "the part did not rise with both pads in contact",
+          "unexpected_part_contact_pairs": 0,
+          "unexpected_part_contacts": [],
+          "part_dropped": false,
+          "max_rise_m": 0.0,
+          "grasp_min_rise_m": 0.0,
+          "grasp_samples": 47,
+          "bilateral_grasp_samples": 0,
+          "robot_bench_contact_pairs": 2,
+          "action_status": 6,
+          "action_success": false
+        }
+      },
+      "stages": [
+        "starting",
+        "precision_parking",
+        "finished",
+        "starting",
+        "pregrasp",
+        "approach",
+        "close",
+        "lift",
+        "finished"
+      ]
+    },
+    "parking_timeout": {
+      "scenario": "parking_timeout",
+      "mode": "integrated",
+      "expected_result": "timeout",
+      "result": "timeout",
+      "passed": true,
+      "wall_duration_s": 4.307985360001112,
+      "parking_error_m": null,
+      "drive_stopped": true,
+      "unexpected_part_contact_pairs": null,
+      "robot_bench_contact_pairs": 0,
+      "part_dropped": null,
+      "seed": 100,
+      "attempts": [
+        {
+          "directory": "attempt-1",
+          "ros_domain": 146,
+          "result": "timeout"
+        }
+      ],
+      "steps": {
+        "move": {
+          "operation": "move",
+          "stage": "finished",
+          "code": "timeout",
+          "vision_backend": "ground_truth",
+          "wall_duration_s": 3.5142319399983535,
+          "detail": "move exceeded its deadline",
+          "pre_stop_displacement_m": 0.047009678195407606,
+          "drive_stopped": true,
+          "robot_bench_contact_pairs": 0,
+          "action_status": 6,
+          "action_success": false
+        }
+      },
+      "stages": [
+        "starting",
+        "precision_parking",
+        "finished"
+      ]
+    },
+    "cancel": {
+      "scenario": "cancel",
+      "mode": "integrated",
+      "expected_result": "canceled",
+      "result": "canceled",
+      "passed": true,
+      "wall_duration_s": 3.18685978800022,
+      "parking_error_m": null,
+      "drive_stopped": true,
+      "unexpected_part_contact_pairs": null,
+      "robot_bench_contact_pairs": 0,
+      "part_dropped": null,
+      "seed": 100,
+      "attempts": [
+        {
+          "directory": "attempt-1",
+          "ros_domain": 148,
+          "result": "canceled"
+        }
+      ],
+      "steps": {
+        "move": {
+          "operation": "move",
+          "stage": "finished",
+          "code": "canceled",
+          "vision_backend": "ground_truth",
+          "wall_duration_s": 1.4221296569994593,
+          "detail": "cancel requested",
+          "pre_stop_displacement_m": 0.039020220831546985,
+          "drive_stopped": true,
+          "robot_bench_contact_pairs": 0,
+          "action_status": 5,
+          "action_success": false
+        }
+      },
+      "stages": [
+        "starting",
+        "precision_parking",
+        "finished"
+      ]
+    }
+  },
+  "learning": {
+    "trajectory_sha256": "f1d89ec760c3a2fed0520011cb7d6920f132624f4b69fa46f9d8691cb0c27c5e",
+    "zero_action_matches_reference": true,
+    "reference": {
+      "hold_min_rise_m": 0.13824179814436988,
+      "bilateral_during_hold": true,
+      "hold_samples": 1152,
+      "grasp_success": true,
+      "unexpected_part_contact_geoms": [],
+      "part_dropped": false,
+      "simulation_duration_s": 10.046999999999871
+    },
+    "success_rate": {
+      "baseline": 0.5,
+      "offset_heuristic": 0.5
+    },
+    "episodes": [
+      {
+        "seed": 100,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.026798530440160707,
+          0.007724322157430984,
+          0.0
+        ],
+        "hold_min_rise_m": 0.1373560390419949,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 1.0,
+        "wall_duration_s": 7.518566418999399
+      },
+      {
+        "seed": 100,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.026798530440160707,
+          0.007724322157430984,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13735273443230955,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": 0.95,
+        "wall_duration_s": 6.78050334100044
+      },
+      {
+        "seed": 101,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.03548260044884432,
+          -0.011246317332674147,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000621724e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 0.0,
+        "wall_duration_s": 4.931585549000374
+      },
+      {
+        "seed": 101,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.03548260044884432,
+          -0.011246317332674147,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000621724e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": -0.05,
+        "wall_duration_s": 4.773675042000832
+      },
+      {
+        "seed": 102,
+        "policy": "baseline",
+        "part_offset_m": [
+          -0.02720070839965571,
+          0.006875481187218188,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13736870222406772,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 1.0,
+        "wall_duration_s": 5.716135613000006
+      },
+      {
+        "seed": 102,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          -0.02720070839965571,
+          0.006875481187218188,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13736892244417898,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": 0.95,
+        "wall_duration_s": 5.6538967810010945
+      },
+      {
+        "seed": 103,
+        "policy": "baseline",
+        "part_offset_m": [
+          -0.014985341382164199,
+          -0.02205454218991619,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13811544150693544,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 1.0,
+        "wall_duration_s": 6.790415203000521
+      },
+      {
+        "seed": 103,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          -0.014985341382164199,
+          -0.02205454218991619,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13811132174452678,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": 0.95,
+        "wall_duration_s": 7.416142574998958
+      },
+      {
+        "seed": 104,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.027085184989562854,
+          0.01537185189018777,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000732746e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 0.0,
+        "wall_duration_s": 8.299245677000727
+      },
+      {
+        "seed": 104,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.027085184989562854,
+          0.01537185189018777,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000621724e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": -0.05,
+        "wall_duration_s": 6.626595673998963
+      },
+      {
+        "seed": 105,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.011055626688123564,
+          0.03931678203850066,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13816985851774866,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 1.0,
+        "wall_duration_s": 7.8206674459997885
+      },
+      {
+        "seed": 105,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.011055626688123564,
+          0.03931678203850066,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13816581655212035,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": 0.95,
+        "wall_duration_s": 7.9292991000002075
+      },
+      {
+        "seed": 106,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.03859262843706685,
+          -0.036767987768507426,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899737999844568e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 0.0,
+        "wall_duration_s": 7.125868964998517
+      },
+      {
+        "seed": 106,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.03859262843706685,
+          -0.036767987768507426,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899737999844568e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": -0.05,
+        "wall_duration_s": 6.746297880999919
+      },
+      {
+        "seed": 107,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.011882873552020626,
+          -0.0017849144542508716,
+          0.0
+        ],
+        "hold_min_rise_m": 0.1381576795075724,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 1.0,
+        "wall_duration_s": 7.2252835190010956
+      },
+      {
+        "seed": 107,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.011882873552020626,
+          -0.0017849144542508716,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13815542628348088,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.06867371946573257,
+        "action": 0.45782480862191366,
+        "reward": 0.9771087601780891,
+        "wall_duration_s": 7.997769130000961
+      },
+      {
+        "seed": 108,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.028479505386287594,
+          0.010582012421565291,
+          0.0
+        ],
+        "hold_min_rise_m": -1.889973800084377e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 0.0,
+        "wall_duration_s": 5.527866439000718
+      },
+      {
+        "seed": 108,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.028479505386287594,
+          0.010582012421565291,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000732746e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": -0.05,
+        "wall_duration_s": 5.666239403999498
+      },
+      {
+        "seed": 109,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.0034993799134223347,
+          0.027312707646379837,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13830079028157616,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 1.0,
+        "wall_duration_s": 6.6725912490001065
+      },
+      {
+        "seed": 109,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.0034993799134223347,
+          0.027312707646379837,
+          0.0
+        ],
+        "hold_min_rise_m": 0.13829548883382026,
+        "bilateral_during_hold": true,
+        "hold_samples": 1152,
+        "grasp_success": true,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": 0.95,
+        "wall_duration_s": 7.552535970000463
+      },
+      {
+        "seed": 110,
+        "policy": "baseline",
+        "part_offset_m": [
+          0.034439424920824004,
+          0.0009950224987250178,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000177635e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 0.0,
+        "wall_duration_s": 6.297062491999895
+      },
+      {
+        "seed": 110,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          0.034439424920824004,
+          0.0009950224987250178,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000066613e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": -0.05,
+        "wall_duration_s": 5.812885221001125
+      },
+      {
+        "seed": 111,
+        "policy": "baseline",
+        "part_offset_m": [
+          -0.02770709152381337,
+          -0.02645573592328259,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000066613e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.0,
+        "action": 0.0,
+        "reward": 0.0,
+        "wall_duration_s": 6.540843205000783
+      },
+      {
+        "seed": 111,
+        "policy": "offset_heuristic",
+        "part_offset_m": [
+          -0.02770709152381337,
+          -0.02645573592328259,
+          0.0
+        ],
+        "hold_min_rise_m": -1.8899738000066613e-05,
+        "bilateral_during_hold": false,
+        "hold_samples": 1152,
+        "grasp_success": false,
+        "unexpected_part_contact_geoms": [],
+        "part_dropped": false,
+        "simulation_duration_s": 10.046999999999871,
+        "close_shift_s": 0.15,
+        "action": 1.0,
+        "reward": -0.05,
+        "wall_duration_s": 7.280204311000489
+      }
+    ]
+  },
+  "build": {
+    "workspace": "~/3rd_project_ws",
+    "isolated_overlay": true,
+    "colcon_exit_code": 0,
+    "command": "bash /tmp/mobile-build.sh (colcon cwd ~/3rd_project_ws, isolated build/install/log under /tmp/mobile-testbed-build)"
+  },
+  "gymnasium_env_checker": "passed",
+  "team_fake": {
+    "move_to": "passed",
+    "pick_place": "passed",
+    "detect": "passed"
+  },
+  "gazebo_clock": {
+    "pose_stamp_fallback_and_native_recovery": "passed"
+  },
+  "isaac_sim": {
+    "team_config_and_usd_path_override": "passed_with_cpu_fixture",
+    "ros_side_strafe_and_watchdog_stop": "passed",
+    "usd_and_gpu_runtime": "pending_team_assets_and_gpu",
+    "team_gpu_verification": "pending_team_GPU_and_USD",
+    "verification_order": [
+      "USD/prim validation",
+      "clock/joints/tf/odom",
+      "RGB-D and optical frame",
+      "wheel motion/watchdog stop",
+      "arm and gripper joints",
+      "Nav2 and MoveIt adapters",
+      "integrated park-detect-pick-place"
+    ]
+  },
+  "parked_arm_rgbd": {
+    "scenario": "normal",
+    "mode": "arm",
+    "expected_result": "success",
+    "result": "success",
+    "passed": true,
+    "wall_duration_s": 228.18054649700025,
+    "parking_error_m": null,
+    "drive_stopped": null,
+    "unexpected_part_contact_pairs": 0,
+    "robot_bench_contact_pairs": 0,
+    "part_dropped": false,
+    "steps": {
+      "survey": {
+        "success": true,
+        "detail": ""
+      },
+      "detect_frame": "robot1/base_link",
+      "detect_pose_xyzw": [
+        0.9100986628170102,
+        -0.0009981318494984015,
+        0.7641009216402517,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pick": {
+        "operation": "pick",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "rgbd",
+        "wall_duration_s": 93.86646674499934,
+        "unexpected_part_contact_pairs": 0,
+        "unexpected_part_contacts": [],
+        "part_dropped": false,
+        "max_rise_m": 0.13944990961101555,
+        "grasp_min_rise_m": 0.13929872848280367,
+        "grasp_samples": 35,
+        "bilateral_grasp_samples": 35,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      },
+      "place": {
+        "operation": "place",
+        "stage": "finished",
+        "code": "success",
+        "vision_backend": "rgbd",
+        "wall_duration_s": 101.58583002100022,
+        "unexpected_part_contact_pairs": 0,
+        "unexpected_part_contacts": [],
+        "part_dropped": false,
+        "max_rise_m": 0.13944990961101555,
+        "grasp_min_rise_m": 0.13929872848280367,
+        "grasp_samples": 35,
+        "bilateral_grasp_samples": 35,
+        "placement_error_m": 0.00011801931634669824,
+        "robot_bench_contact_pairs": 0,
+        "action_status": 4,
+        "action_success": true
+      }
+    },
+    "stages": [
+      "starting",
+      "pregrasp",
+      "approach",
+      "close",
+      "lift",
+      "finished",
+      "starting",
+      "transfer",
+      "lower",
+      "release",
+      "retreat",
+      "finished"
+    ]
+  },
+  "nav2_repeated": {
+    "normal_success_rate": 1.0,
+    "trials": [
+      {
+        "scenario": "normal",
+        "mode": "integrated",
+        "expected_result": "success",
+        "result": "success",
+        "passed": true,
+        "wall_duration_s": 224.26568848700117,
+        "parking_error_m": 0.011677871823700928,
+        "drive_stopped": true,
+        "unexpected_part_contact_pairs": 0,
+        "robot_bench_contact_pairs": 0,
+        "part_dropped": false,
+        "seed": 100,
+        "attempts": [
+          {
+            "directory": "attempt-1",
+            "ros_domain": 154,
+            "result": "success"
+          }
+        ],
+        "steps": {
+          "move": {
+            "operation": "move",
+            "stage": "finished",
+            "code": "success",
+            "vision_backend": "ground_truth",
+            "wall_duration_s": 24.668729390999943,
+            "parking_error_m": 0.011677871823700928,
+            "parking_yaw_error_rad": -0.0052678730137483195,
+            "drive_stopped": true,
+            "robot_bench_contact_pairs": 0,
+            "action_status": 4,
+            "action_success": true
+          },
+          "detect_frame": "map",
+          "detect_pose_xyzw": [
+            0.91,
+            2.2136256253724677e-19,
+            0.7899998842149905,
+            -2.7735412677875506e-18,
+            7.56502113653789e-18,
+            -3.4087210725501496e-18,
+            1.0
+          ],
+          "pick": {
+            "operation": "pick",
+            "stage": "finished",
+            "code": "success",
+            "vision_backend": "ground_truth",
+            "wall_duration_s": 95.7292870300007,
+            "unexpected_part_contact_pairs": 0,
+            "unexpected_part_contacts": [],
+            "part_dropped": false,
+            "max_rise_m": 0.13966590949285285,
+            "grasp_min_rise_m": 0.13948617051525258,
+            "grasp_samples": 37,
+            "bilateral_grasp_samples": 37,
+            "robot_bench_contact_pairs": 0,
+            "action_status": 4,
+            "action_success": true
+          },
+          "place": {
+            "operation": "place",
+            "stage": "finished",
+            "code": "success",
+            "vision_backend": "ground_truth",
+            "wall_duration_s": 102.91839998000069,
+            "unexpected_part_contact_pairs": 0,
+            "unexpected_part_contacts": [],
+            "part_dropped": false,
+            "max_rise_m": 0.13966590949285285,
+            "grasp_min_rise_m": 0.13948617051525258,
+            "grasp_samples": 37,
+            "bilateral_grasp_samples": 37,
+            "placement_error_m": 0.0031712381458121313,
+            "robot_bench_contact_pairs": 0,
+            "action_status": 4,
+            "action_success": true
+          }
+        },
+        "stages": [
+          "starting",
+          "nav2_staging",
+          "precision_parking",
+          "finished",
+          "starting",
+          "pregrasp",
+          "approach",
+          "close",
+          "lift",
+          "finished",
+          "starting",
+          "transfer",
+          "lower",
+          "release",
+          "retreat",
+          "finished"
+        ]
+      },
+      {
+        "scenario": "normal",
+        "mode": "integrated",
+        "expected_result": "success",
+        "result": "success",
+        "passed": true,
+        "wall_duration_s": 223.06799045499974,
+        "parking_error_m": 0.009195624749902268,
+        "drive_stopped": true,
+        "unexpected_part_contact_pairs": 0,
+        "robot_bench_contact_pairs": 0,
+        "part_dropped": false,
+        "seed": 101,
+        "attempts": [
+          {
+            "directory": "attempt-1",
+            "ros_domain": 156,
+            "result": "success"
+          }
+        ],
+        "steps": {
+          "move": {
+            "operation": "move",
+            "stage": "finished",
+            "code": "success",
+            "vision_backend": "ground_truth",
+            "wall_duration_s": 18.868456782000067,
+            "parking_error_m": 0.009195624749902268,
+            "parking_yaw_error_rad": -0.004888315231204499,
+            "drive_stopped": true,
+            "robot_bench_contact_pairs": 0,
+            "action_status": 4,
+            "action_success": true
+          },
+          "detect_frame": "map",
+          "detect_pose_xyzw": [
+            0.91,
+            2.2136256253724677e-19,
+            0.7899998842149905,
+            -2.7735412677875506e-18,
+            7.56502113653789e-18,
+            -3.4087210725501496e-18,
+            1.0
+          ],
+          "pick": {
+            "operation": "pick",
+            "stage": "finished",
+            "code": "success",
+            "vision_backend": "ground_truth",
+            "wall_duration_s": 111.07010483299928,
+            "unexpected_part_contact_pairs": 0,
+            "unexpected_part_contacts": [],
+            "part_dropped": false,
+            "max_rise_m": 0.13935606097729525,
+            "grasp_min_rise_m": 0.13918137523908547,
+            "grasp_samples": 38,
+            "bilateral_grasp_samples": 38,
+            "robot_bench_contact_pairs": 0,
+            "action_status": 4,
+            "action_success": true
+          },
+          "place": {
+            "operation": "place",
+            "stage": "finished",
+            "code": "success",
+            "vision_backend": "ground_truth",
+            "wall_duration_s": 91.1094488180006,
+            "unexpected_part_contact_pairs": 0,
+            "unexpected_part_contacts": [],
+            "part_dropped": false,
+            "max_rise_m": 0.13935606097729525,
+            "grasp_min_rise_m": 0.13918137523908547,
+            "grasp_samples": 38,
+            "bilateral_grasp_samples": 38,
+            "placement_error_m": 0.0019356274116737627,
+            "robot_bench_contact_pairs": 0,
+            "action_status": 4,
+            "action_success": true
+          }
+        },
+        "stages": [
+          "starting",
+          "nav2_staging",
+          "precision_parking",
+          "finished",
+          "starting",
+          "pregrasp",
+          "approach",
+          "close",
+          "lift",
+          "finished",
+          "starting",
+          "transfer",
+          "lower",
+          "release",
+          "retreat",
+          "finished"
+        ]
+      }
+    ]
+  },
+  "earlier_scenario_batch": {
+    "expected_outcome_rate": 0.8,
+    "normal_attempts": [
+      {
+        "directory": "attempt-1",
+        "ros_domain": 140,
+        "result": "sim_unavailable"
+      },
+      {
+        "directory": "attempt-2",
+        "ros_domain": 141,
+        "result": "timeout"
+      }
+    ],
+    "note": "The normal trial used the earlier 65 second arm timeout."
+  },
+  "nav2_rgbd_integration": {
+    "vision_backend": "rgbd",
+    "nav2": true,
+    "scenario": "normal",
+    "requested_seeds": [
+      200,
+      201,
+      202
+    ],
+    "verified_successes": 3,
+    "strict_success_rate": 1.0,
+    "verification_trials": [
+      {
+        "seed": 200,
+        "scenario": "normal",
+        "mode": "integrated",
+        "expected_result": "success",
+        "result": "success",
+        "passed": true,
+        "wall_duration_s": 243.39676572499957,
+        "parking_error_m": 0.012227588948519098,
+        "drive_stopped": true,
+        "unexpected_part_contact_pairs": 0,
+        "robot_bench_contact_pairs": 0,
+        "part_dropped": false,
+        "attempts": [
+          {
+            "directory": "attempt-1",
+            "ros_domain": 118,
+            "result": "no_report"
+          },
+          {
+            "directory": "attempt-2",
+            "ros_domain": 119,
+            "result": "success"
+          }
+        ],
+        "result_path": "runs/nav2-rgbd-03/200-normal/result.json",
+        "vision_backend": "rgbd",
+        "detect_frame": "robot1/base_link",
+        "detect_pose_xyzw": [
+          0.9181962287874372,
+          -0.0051031223458876404,
+          0.7641000796426695,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "placement_error_m": 0.00035581818595278674,
+        "max_lift_m": 0.1393764828386893,
+        "bilateral_grasp_samples": 36,
+        "completed_stages": [
+          "starting",
+          "nav2_staging",
+          "precision_parking",
+          "finished",
+          "starting",
+          "pregrasp",
+          "approach",
+          "close",
+          "lift",
+          "finished",
+          "starting",
+          "transfer",
+          "lower",
+          "release",
+          "retreat",
+          "finished"
+        ],
+        "strict_stop_passed": true,
+        "launch_log": "runs/nav2-rgbd-03/200-normal/attempt-2/launch.log"
+      },
+      {
+        "seed": 201,
+        "scenario": "normal",
+        "mode": "integrated",
+        "expected_result": "success",
+        "result": "success",
+        "passed": true,
+        "wall_duration_s": 266.78812980300063,
+        "parking_error_m": 0.01073902885914819,
+        "drive_stopped": true,
+        "unexpected_part_contact_pairs": 0,
+        "robot_bench_contact_pairs": 0,
+        "part_dropped": false,
+        "attempts": [
+          {
+            "directory": "attempt-1",
+            "ros_domain": 120,
+            "result": "success"
+          }
+        ],
+        "result_path": "runs/nav2-rgbd-03/201-normal/result.json",
+        "vision_backend": "rgbd",
+        "detect_frame": "robot1/base_link",
+        "detect_pose_xyzw": [
+          0.9177470688638704,
+          -0.004541641494678945,
+          0.7641000796174213,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "placement_error_m": 0.0003831816519677045,
+        "max_lift_m": 0.13981375463181267,
+        "bilateral_grasp_samples": 36,
+        "completed_stages": [
+          "starting",
+          "nav2_staging",
+          "precision_parking",
+          "finished",
+          "starting",
+          "pregrasp",
+          "approach",
+          "close",
+          "lift",
+          "finished",
+          "starting",
+          "transfer",
+          "lower",
+          "release",
+          "retreat",
+          "finished"
+        ],
+        "strict_stop_passed": true,
+        "launch_log": "runs/nav2-rgbd-03/201-normal/attempt-1/launch.log"
+      },
+      {
+        "seed": 202,
+        "scenario": "normal",
+        "mode": "integrated",
+        "expected_result": "success",
+        "result": "success",
+        "passed": true,
+        "wall_duration_s": 331.65703496900096,
+        "parking_error_m": 0.012663925245046012,
+        "drive_stopped": true,
+        "unexpected_part_contact_pairs": 0,
+        "robot_bench_contact_pairs": 0,
+        "part_dropped": false,
+        "attempts": [
+          {
+            "directory": "attempt-1",
+            "ros_domain": 118,
+            "result": "success"
+          }
+        ],
+        "result_path": "runs/nav2-rgbd-04/202-normal/result.json",
+        "vision_backend": "rgbd",
+        "detect_frame": "robot1/base_link",
+        "detect_pose_xyzw": [
+          0.9199137900515428,
+          -0.008063812100984778,
+          0.7641000796261919,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "placement_error_m": 0.0005918017798618473,
+        "max_lift_m": 0.13950456190493077,
+        "bilateral_grasp_samples": 35,
+        "completed_stages": [
+          "starting",
+          "nav2_staging",
+          "precision_parking",
+          "finished",
+          "starting",
+          "pregrasp",
+          "approach",
+          "close",
+          "lift",
+          "finished",
+          "starting",
+          "transfer",
+          "lower",
+          "release",
+          "retreat",
+          "finished"
+        ],
+        "strict_stop_passed": true,
+        "launch_log": "runs/nav2-rgbd-04/202-normal/attempt-1/launch.log"
+      }
+    ],
+    "initial_requested_batch": {
+      "run_directory": "runs/nav2-rgbd-01",
+      "reported_success_rate": 1.0,
+      "strict_success_rate": 0.6666666666666666,
+      "trials": [
+        {
+          "seed": 200,
+          "scenario": "normal",
+          "mode": "integrated",
+          "expected_result": "success",
+          "result": "success",
+          "passed": true,
+          "wall_duration_s": 259.31713604499964,
+          "parking_error_m": 0.011993974353240658,
+          "drive_stopped": true,
+          "unexpected_part_contact_pairs": 0,
+          "robot_bench_contact_pairs": 0,
+          "part_dropped": false,
+          "attempts": [
+            {
+              "directory": "attempt-1",
+              "ros_domain": 118,
+              "result": "success"
+            }
+          ],
+          "result_path": "runs/nav2-rgbd-01/200-normal/result.json",
+          "vision_backend": "rgbd",
+          "detect_frame": "robot1/base_link",
+          "detect_pose_xyzw": [
+            0.919065251865935,
+            -0.004357845439219415,
+            0.7641000796351443,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "placement_error_m": 0.0004064287615357078,
+          "max_lift_m": 0.13959335956670205,
+          "bilateral_grasp_samples": 31,
+          "completed_stages": [
+            "starting",
+            "nav2_staging",
+            "precision_parking",
+            "finished",
+            "starting",
+            "pregrasp",
+            "approach",
+            "close",
+            "lift",
+            "finished",
+            "starting",
+            "transfer",
+            "lower",
+            "release",
+            "retreat",
+            "finished"
+          ],
+          "strict_stop_passed": true,
+          "launch_log": "runs/nav2-rgbd-01/200-normal/attempt-1/launch.log"
+        },
+        {
+          "seed": 201,
+          "scenario": "normal",
+          "mode": "integrated",
+          "expected_result": "success",
+          "result": "success",
+          "passed": true,
+          "wall_duration_s": 256.1078296449996,
+          "parking_error_m": 0.01202654742802769,
+          "drive_stopped": false,
+          "unexpected_part_contact_pairs": 0,
+          "robot_bench_contact_pairs": 0,
+          "part_dropped": false,
+          "attempts": [
+            {
+              "directory": "attempt-1",
+              "ros_domain": 120,
+              "result": "success"
+            }
+          ],
+          "result_path": "runs/nav2-rgbd-01/201-normal/result.json",
+          "vision_backend": "rgbd",
+          "detect_frame": "robot1/base_link",
+          "detect_pose_xyzw": [
+            0.9189994331114265,
+            -0.0038337694147407247,
+            0.7641000796239645,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "placement_error_m": 0.0003885063849617226,
+          "max_lift_m": 0.13948352514526907,
+          "bilateral_grasp_samples": 37,
+          "completed_stages": [
+            "starting",
+            "nav2_staging",
+            "precision_parking",
+            "finished",
+            "starting",
+            "pregrasp",
+            "approach",
+            "close",
+            "lift",
+            "finished",
+            "starting",
+            "transfer",
+            "lower",
+            "release",
+            "retreat",
+            "finished"
+          ],
+          "strict_stop_passed": false,
+          "launch_log": "runs/nav2-rgbd-01/201-normal/attempt-1/launch.log"
+        },
+        {
+          "seed": 202,
+          "scenario": "normal",
+          "mode": "integrated",
+          "expected_result": "success",
+          "result": "success",
+          "passed": true,
+          "wall_duration_s": 268.9591034610021,
+          "parking_error_m": 0.012312931488185594,
+          "drive_stopped": true,
+          "unexpected_part_contact_pairs": 0,
+          "robot_bench_contact_pairs": 0,
+          "part_dropped": false,
+          "attempts": [
+            {
+              "directory": "attempt-1",
+              "ros_domain": 122,
+              "result": "success"
+            }
+          ],
+          "result_path": "runs/nav2-rgbd-01/202-normal/result.json",
+          "vision_backend": "rgbd",
+          "detect_frame": "robot1/base_link",
+          "detect_pose_xyzw": [
+            0.9179344478542957,
+            -0.004158449511912392,
+            0.7641000796521126,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "placement_error_m": 0.0003626850274574028,
+          "max_lift_m": 0.13970303655365846,
+          "bilateral_grasp_samples": 34,
+          "completed_stages": [
+            "starting",
+            "nav2_staging",
+            "precision_parking",
+            "finished",
+            "starting",
+            "pregrasp",
+            "approach",
+            "close",
+            "lift",
+            "finished",
+            "starting",
+            "transfer",
+            "lower",
+            "release",
+            "retreat",
+            "finished"
+          ],
+          "strict_stop_passed": true,
+          "launch_log": "runs/nav2-rgbd-01/202-normal/attempt-1/launch.log"
+        }
+      ]
+    },
+    "followup_batches": [
+      {
+        "run_directory": "runs/nav2-rgbd-02",
+        "normal_success_rate": 0.3333333333333333,
+        "expected_outcome_rate": 0.3333333333333333,
+        "scenarios": [
+          {
+            "seed": 200,
+            "result": "survey_failed",
+            "passed": false,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 118,
+                "result": "survey_failed"
+              }
+            ]
+          },
+          {
+            "seed": 201,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 120,
+                "result": "success"
+              }
+            ]
+          },
+          {
+            "seed": 202,
+            "result": "timeout",
+            "passed": false,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 122,
+                "result": "timeout"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_directory": "runs/nav2-rgbd-03",
+        "normal_success_rate": 0.6666666666666666,
+        "expected_outcome_rate": 0.6666666666666666,
+        "scenarios": [
+          {
+            "seed": 200,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 118,
+                "result": "no_report"
+              },
+              {
+                "directory": "attempt-2",
+                "ros_domain": 119,
+                "result": "success"
+              }
+            ]
+          },
+          {
+            "seed": 201,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 120,
+                "result": "success"
+              }
+            ]
+          },
+          {
+            "seed": 202,
+            "result": "detect_failed",
+            "passed": false,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 122,
+                "result": "timeout"
+              },
+              {
+                "directory": "attempt-2",
+                "ros_domain": 123,
+                "result": "detect_failed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_directory": "runs/nav2-rgbd-04",
+        "normal_success_rate": 1.0,
+        "expected_outcome_rate": 1.0,
+        "scenarios": [
+          {
+            "seed": 202,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 118,
+                "result": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_directory": "runs/nav2-rgbd-05",
+        "normal_success_rate": 1.0,
+        "expected_outcome_rate": 1.0,
+        "scenarios": [
+          {
+            "seed": 200,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 118,
+                "result": "success"
+              }
+            ]
+          },
+          {
+            "seed": 201,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 120,
+                "result": "grasp_failed"
+              },
+              {
+                "directory": "attempt-2",
+                "ros_domain": 121,
+                "result": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_directory": "runs/nav2-rgbd-06",
+        "normal_success_rate": 1.0,
+        "expected_outcome_rate": 1.0,
+        "scenarios": [
+          {
+            "seed": 202,
+            "result": "success",
+            "passed": true,
+            "attempts": [
+              {
+                "directory": "attempt-1",
+                "ros_domain": 139,
+                "result": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "preserved_failure_log_paths": [
+      "runs/nav2-rgbd-01-nav2-missing/200-normal/attempt-1/launch.log",
+      "runs/nav2-rgbd-01-nav2-missing/200-normal/attempt-2/launch.log",
+      "runs/nav2-rgbd-02/200-normal/attempt-1/result.json",
+      "runs/nav2-rgbd-02/202-normal/attempt-1/result.json",
+      "runs/nav2-rgbd-03/200-normal/attempt-1/launch.log",
+      "runs/nav2-rgbd-03/202-normal/attempt-1/result.json",
+      "runs/nav2-rgbd-03/202-normal/attempt-2/launch.log",
+      "runs/nav2-rgbd-05/201-normal/attempt-1/result.json",
+      "runs/nav2-rgbd-05/201-normal/attempt-1/launch.log",
+      "runs/nav2-rgbd-05/202-normal/attempt-1/launch.log"
+    ],
+    "failure_analysis": [
+      {
+        "cause": "Nav2 lifecycle runtime was not installed in the system ROS prefix; launch aborted before simulation. A local extracted runtime prefix under /tmp was then sourced for tests."
+      },
+      {
+        "cause": "One early integrated result had drive_stopped=false although action reported success. The runner now requires stop verification and the settle wait allows up to 6 s."
+      },
+      {
+        "cause": "One RGB-D survey timed out waiting for Gazebo model poses and all arm joints. Readiness wait raised to 30 s and now reports missing inputs."
+      },
+      {
+        "cause": "At low real-time factor, one PICK exceeded its former 125 s server deadline after the part had risen. Server deadline raised to 210 s and client action wait to 240 s."
+      },
+      {
+        "cause": "A camera run produced stale or unsynchronized RGB-D frames. RGB/depth timestamp tolerance widened to 80 ms and failure logs now distinguish fresh depth, synchronized RGB, and optical TF availability."
+      },
+      {
+        "cause": "A Nav2 map-server lifecycle response timed out in a fresh run. The repeat runner preserves that attempt and retries once in a new ROS/Gazebo session."
+      },
+      {
+        "cause": "One Nav2 staging run completed but precision parking timed out at 0.60 m error; a separate new session was used for retry."
+      }
+    ],
+    "startup_failures": [
+      {
+        "attempt": "initial exact command from workspace root",
+        "outcome": "Package mobile_manipulator_set not found",
+        "cause": "The isolated /tmp build overlay had not been sourced into that shell",
+        "resolution": "source the package build overlay before ros2 run"
+      },
+      {
+        "attempt": "sourced command from workspace root",
+        "outcome": "could not create runs/nav2-rgbd-01: read-only file system",
+        "cause": "The task sandbox allows writes in the package repo and /tmp, not at the workspace root",
+        "resolution": "run from mobile_manipulator_set so the requested relative runs/ output is saved inside the repository"
+      },
+      {
+        "attempt": "repeat from package repo before Nav2 prefix was loaded",
+        "outcome": "6 fresh launch attempts ended no_report",
+        "cause": "nav2_lifecycle_manager was absent from the ROS package search path",
+        "evidence": "runs/nav2-rgbd-01-nav2-missing",
+        "resolution": "source existing local extracted Nav2 prefix /tmp/mobile-nav-env.sh"
+      },
+      {
+        "attempt": "system apt install",
+        "outcome": "not installed",
+        "cause": "apt/dpkg requires root; sudo required an interactive password unavailable to this task",
+        "resolution": "used the existing user-local extracted Nav2 prefix; documented apt dependency for another PC"
+      }
+    ],
+    "homogeneous_batch": {
+      "run_directories": [
+        "runs/nav2-rgbd-05",
+        "runs/nav2-rgbd-06"
+      ],
+      "same_code": true,
+      "seeds": [
+        200,
+        201,
+        202
+      ],
+      "successes": 3,
+      "success_rate": 1.0,
+      "attempts_total": 4,
+      "retry_count": 1,
+      "trials": [
+        {
+          "seed": 200,
+          "scenario": "normal",
+          "mode": "integrated",
+          "expected_result": "success",
+          "result": "success",
+          "passed": true,
+          "wall_duration_s": 297.61203214800116,
+          "parking_error_m": 0.011841451638463564,
+          "drive_stopped": true,
+          "unexpected_part_contact_pairs": 0,
+          "robot_bench_contact_pairs": 0,
+          "part_dropped": false,
+          "attempts": [
+            {
+              "directory": "attempt-1",
+              "ros_domain": 118,
+              "result": "success"
+            }
+          ],
+          "result_path": "runs/nav2-rgbd-05/200-normal/result.json",
+          "vision_backend": "rgbd",
+          "detect_frame": "robot1/base_link",
+          "detect_pose_xyzw": [
+            0.9182362506172536,
+            -0.0019473263485032543,
+            0.7641000796266181,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "placement_error_m": 0.00025689182073695055,
+          "max_lift_m": 0.13976109973596518,
+          "bilateral_grasp_samples": 36,
+          "completed_stages": [
+            "nav2_staging",
+            "precision_parking",
+            "pregrasp",
+            "approach",
+            "close",
+            "lift",
+            "transfer",
+            "lower",
+            "release",
+            "retreat"
+          ],
+          "strict_stop_passed": true,
+          "launch_log": "runs/nav2-rgbd-05/200-normal/attempt-1/launch.log",
+          "failure_stage": null,
+          "failure_log": null
+        },
+        {
+          "seed": 201,
+          "scenario": "normal",
+          "mode": "integrated",
+          "expected_result": "success",
+          "result": "success",
+          "passed": true,
+          "wall_duration_s": 277.2028189190023,
+          "parking_error_m": 0.010872538659373113,
+          "drive_stopped": true,
+          "unexpected_part_contact_pairs": 0,
+          "robot_bench_contact_pairs": 0,
+          "part_dropped": false,
+          "attempts": [
+            {
+              "directory": "attempt-1",
+              "ros_domain": 120,
+              "result": "grasp_failed"
+            },
+            {
+              "directory": "attempt-2",
+              "ros_domain": 121,
+              "result": "success"
+            }
+          ],
+          "result_path": "runs/nav2-rgbd-05/201-normal/result.json",
+          "vision_backend": "rgbd",
+          "detect_frame": "robot1/base_link",
+          "detect_pose_xyzw": [
+            0.9186712963888521,
+            -0.005991531065626794,
+            0.7641000796068113,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "placement_error_m": 0.0006582407708238424,
+          "max_lift_m": 0.1395694104326911,
+          "bilateral_grasp_samples": 37,
+          "completed_stages": [
+            "nav2_staging",
+            "precision_parking",
+            "pregrasp",
+            "approach",
+            "close",
+            "lift",
+            "transfer",
+            "lower",
+            "release",
+            "retreat"
+          ],
+          "strict_stop_passed": true,
+          "launch_log": "runs/nav2-rgbd-05/201-normal/attempt-2/launch.log",
+          "failure_stage": "grasp_failed",
+          "failure_log": "runs/nav2-rgbd-05/201-normal/attempt-1/client.log",
+          "first_attempt_result": "grasp_failed",
+          "first_attempt_failure_stage": "grasp_failed",
+          "first_attempt_result_path": "runs/nav2-rgbd-05/201-normal/attempt-1/result.json"
+        },
+        {
+          "seed": 202,
+          "scenario": "normal",
+          "mode": "integrated",
+          "expected_result": "success",
+          "result": "success",
+          "passed": true,
+          "wall_duration_s": 349.4831777489999,
+          "parking_error_m": 0.01090944148923135,
+          "drive_stopped": true,
+          "unexpected_part_contact_pairs": 0,
+          "robot_bench_contact_pairs": 0,
+          "part_dropped": false,
+          "attempts": [
+            {
+              "directory": "attempt-1",
+              "ros_domain": 118,
+              "result": "success"
+            }
+          ],
+          "result_path": "runs/nav2-rgbd-06/202-normal/result.json",
+          "vision_backend": "rgbd",
+          "detect_frame": "robot1/base_link",
+          "detect_pose_xyzw": [
+            0.9184643599768861,
+            -0.0036946803495331703,
+            0.7641000796307378,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "placement_error_m": 0.00034386619345902307,
+          "max_lift_m": 0.13959182740310772,
+          "bilateral_grasp_samples": 33,
+          "completed_stages": [
+            "nav2_staging",
+            "precision_parking",
+            "pregrasp",
+            "approach",
+            "close",
+            "lift",
+            "transfer",
+            "lower",
+            "release",
+            "retreat"
+          ],
+          "strict_stop_passed": true,
+          "launch_log": "runs/nav2-rgbd-06/202-normal/attempt-1/launch.log",
+          "failure_stage": null,
+          "failure_log": null
+        }
+      ],
+      "note": "The requested three seeds were executed with the same built code in fresh Gazebo sessions. Seed 201 attempt 1 failed at grasp, then attempt 2 succeeded. Seed 200 was also captured in the earlier run05 process; seed 202 was run as a fresh standalone session after that process exited before producing seed 202."
+    }
+  },
+  "repositories": {
+    "mobile_manipulator_set": {
+      "head": "8b35f17e0371e1b0a25962cebc041810ccca7990",
+      "branch": "main",
+      "worktree": "modified, unstaged and uncommitted"
+    },
+    "repair_project": {
+      "head": "ff4d13d20c90248c9aeb7d7f969b7f412711d9ff",
+      "branch": "main",
+      "worktree": "clean",
+      "runtime_used_by_ros_nodes": "preexisting workspace install prefix at test time; sibling source was not rebuilt during this run",
+      "interface_diff_start_to_current": "repair_interfaces unchanged; repair_common names.py added ARM_CMD/ARM_RESULT and documented TF topic /robotN/tf with unprefixed frame IDs",
+      "runtime_alignment_note": "Testbed results were generated before current ff4d13d was checked out; the newly documented Isaac TF topic contract remains to be reconciled with the bridge output on team GPU."
+    },
+    "remote_push_or_repos_registration": "not performed"
+  }
+}

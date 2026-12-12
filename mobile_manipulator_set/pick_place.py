@@ -10,14 +10,14 @@ from scipy.spatial.transform import Rotation
 from shape_msgs.msg import SolidPrimitive
 from tf2_ros import Buffer, TransformException, TransformListener
 
-from .model import ARM, CLOSE, GRIP, MIN_RISE, PADS, PART_CENTER, PART_SIZE
+from .model import ARM, ARM_FORWARD, CLOSE, GRIP, MIN_RISE, PADS, PART_CENTER, PART_SIZE
 from .recorder import FRAME, Recorder, pose_msg
 
 TCP = 'gripper_center'
 
 # World-frame part center on the existing workbench. Gazebo provides the
 # support surface. The gripper releases the physical part under gravity.
-PRESETS = {'tray': (.92, .135, PART_CENTER[2])}
+PRESETS = {'tray': (.92 + ARM_FORWARD, .135, PART_CENTER[2])}
 TOUCH_LINKS = [*PADS, *(f'gripper_{side}_{link}' for side in ('left', 'right')
                       for link in ('inner_finger', 'inner_knuckle'))]
 
@@ -141,7 +141,7 @@ class PickPlace(Recorder):
         self.ready()
         self.part = [*PART_CENTER, 0., 0., 0., 1.]
         self.scene()
-        view = self.to_base((.84, 0., PART_CENTER[2] + .28),
+        view = self.to_base((.84 + ARM_FORWARD, 0., PART_CENTER[2] + .28),
                             Rotation.from_euler('xyz', [math.pi, 0., math.pi]))
         ik = self.ik(view)
         self.execute('arm', self.plan('arm', {key: ik[key] for key in ARM}))

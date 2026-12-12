@@ -345,7 +345,7 @@
   <joint name="mid_mount_joint" type="fixed">
     <parent link="riser_link" />
     <child link="mid_mount" />
-    <origin rpy="0 0 0" xyz="0 0 0.06" />
+    <origin rpy="0 0 0" xyz="0.25 0 0.06" />
   </joint>
   <link name="ur_base_link" />
   <link name="ur_base_link_inertia">

@@ -9,8 +9,11 @@ WHEELS = [f'{axle}_{side}_wheel' for side in ('left', 'right') for axle in ('fro
 PADS = [f'gripper_{side}_inner_finger_pad' for side in ('left', 'right')]
 PART_SIZE = (.04, .04, .08)
 TABLE_SIZE = (.42, .46, .75)
-TABLE_CENTER = (.96, 0., TABLE_SIZE[2] / 2)
-PART_CENTER = (.91, 0., TABLE_SIZE[2] + PART_SIZE[2] / 2)
+# mid_mount_joint x (URDF). 협동3 Isaac front_arm USD (PR #29) 와 같은 값.
+# 주차 위치(월드 원점)는 그대로 두고 작업대·부품·트레이를 같은 만큼 앞으로 옮겨 팔 기준 배치를 유지한다.
+ARM_FORWARD = .25
+TABLE_CENTER = (.96 + ARM_FORWARD, 0., TABLE_SIZE[2] / 2)
+PART_CENTER = (.91 + ARM_FORWARD, 0., TABLE_SIZE[2] + PART_SIZE[2] / 2)
 SPAWN = (-.6, 0., .028)
 HOME = [0., -1.75, 2.08, -1.9, -1.57, 0.]
 HOLD_S = 1.15

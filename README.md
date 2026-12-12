@@ -6,7 +6,7 @@ Ridgeback + UR10e + Robotiq 2F-140 + RealSense D455의 공통 시뮬레이션 �
 
 UR10e 장착점(`mid_mount_joint`)을 차체 중심에서 앞으로 0.25 m 옮겼습니다(`xyz="0.25 0 0.06"`, 회전 없음). 협동3 Isaac 장면 `environment_setting_robot1_nav_05_front_arm.usd`(PR #29)와 같은 값입니다. 주차 위치(월드 원점)는 그대로 두고 작업대·부품·트레이 위치·카메라 관측 자세를 `model.ARM_FORWARD`만큼 앞으로 옮겨서, 팔 기준 배치는 이전과 같습니다. Nav2 맵의 작업대 영역은 `TABLE_CENTER`에서 자동으로 따라옵니다.
 
-`reference/`의 궤적·결과와 아래 「검증 결과 · 2026-12-11」은 **중앙 장착 기준**입니다. 기준 궤적을 그대로 재생하면 부품 위치가 맞지 않아 실패하므로, Gazebo에서 다시 기록한 뒤 교체하세요. 사전 확인으로 기존 관절 명령에서 부품 시작 위치만 +0.25 m 옮겨 새 모델로 MuJoCo 재생했을 때 5/5회 성공(최소 상승 138.2 mm)했습니다.
+`reference/`의 `trajectory.json`·`gazebo.json`·`mujoco.json`은 **전방 장착 기준으로 다시 기록한 것**입니다(2026-12-12). Gazebo에서 0.59 m 주행·주차 후 유지 1.14초 동안 최소 139.1 mm 들어 올렸고 주차 후 베이스 이동은 0.06 mm였습니다. 같은 파일(`trajectory_sha256` `37a2fb93…`)을 MuJoCo로 재생해 5/5회 성공, 최소 상승 138.2 mm였습니다. 두 엔진 모두 유지 구간에서 양쪽 패드 접촉을 확인했습니다. 아래 「검증 결과 · 2026-12-11」과 `reference/testbed_validation.json`(Nav2·Pick/Place 시나리오)은 아직 중앙 장착 기준입니다.
 
 ## 실행 범위
 

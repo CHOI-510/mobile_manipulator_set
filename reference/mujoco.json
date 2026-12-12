@@ -1,36 +1,51 @@
 {
   "simulator": "MuJoCo",
-  "trajectory_sha256": "f1d89ec760c3a2fed0520011cb7d6920f132624f4b69fa46f9d8691cb0c27c5e",
+  "trajectory_sha256": "37a2fb930b53753d6812bce489a793eabc99f81c9c5836bb403e2ba12325231d",
   "episodes": [
     {
-      "hold_min_rise_m": 0.13824179814436988,
+      "hold_min_rise_m": 0.138224773052405,
       "bilateral_during_hold": true,
       "hold_samples": 1152,
-      "grasp_success": true
+      "grasp_success": true,
+      "unexpected_part_contact_geoms": [],
+      "part_dropped": false,
+      "simulation_duration_s": 10.076999999999854
     },
     {
-      "hold_min_rise_m": 0.13824179814436988,
+      "hold_min_rise_m": 0.138224773052405,
       "bilateral_during_hold": true,
       "hold_samples": 1152,
-      "grasp_success": true
+      "grasp_success": true,
+      "unexpected_part_contact_geoms": [],
+      "part_dropped": false,
+      "simulation_duration_s": 10.076999999999854
     },
     {
-      "hold_min_rise_m": 0.13824179814436988,
+      "hold_min_rise_m": 0.138224773052405,
       "bilateral_during_hold": true,
       "hold_samples": 1152,
-      "grasp_success": true
+      "grasp_success": true,
+      "unexpected_part_contact_geoms": [],
+      "part_dropped": false,
+      "simulation_duration_s": 10.076999999999854
     },
     {
-      "hold_min_rise_m": 0.13824179814436988,
+      "hold_min_rise_m": 0.138224773052405,
       "bilateral_during_hold": true,
       "hold_samples": 1152,
-      "grasp_success": true
+      "grasp_success": true,
+      "unexpected_part_contact_geoms": [],
+      "part_dropped": false,
+      "simulation_duration_s": 10.076999999999854
     },
     {
-      "hold_min_rise_m": 0.13824179814436988,
+      "hold_min_rise_m": 0.138224773052405,
       "bilateral_during_hold": true,
       "hold_samples": 1152,
-      "grasp_success": true
+      "grasp_success": true,
+      "unexpected_part_contact_geoms": [],
+      "part_dropped": false,
+      "simulation_duration_s": 10.076999999999854
     }
   ]
 }

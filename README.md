@@ -261,6 +261,8 @@ ros2 run mobile_manipulator_set isaac_drive
 
 ## 검증 결과 · 2026-12-11
 
+> 아래 결과는 **중앙 장착(팔 전방 이동 전)** 기준입니다. 전방 장착 재검증 범위는 맨 위 「팔 전방 장착 · 2026-12-12」를 보세요.
+
 [검증 결과 JSON](reference/testbed_validation.json)에 실행별 수치와 MuJoCo 정책별 시드 결과를 보관했습니다. 빌드는 `~/3rd_project_ws`를 기준으로 별도 임시 오버레이에서 통과했습니다.
 
 | 항목 | 실행 결과 |

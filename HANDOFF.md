@@ -4,6 +4,12 @@
 
 기존 Ridgeback + UR10e + Robotiq 2F-140 + D455 Gazebo/MoveIt 데모와 기준 궤적을 보존하며 7단계 공통 테스트베드를 구현했다. Gazebo·Nav2·실제 D455 RGB-D 인식·Pick·Place는 새 세션 3회에서 완료했다. 실제 팀 Isaac USD와 GPU에서만 수행할 검증은 대기 중이다.
 
+> **2026-12-12 변경 · 팔 전방 장착** (브랜치 `feat-front-arm-mount`)
+> - URDF `mid_mount_joint` origin `0 0 0.06` → `0.25 0 0.06` (회전 없음). 협동3 Isaac `environment_setting_robot1_nav_05_front_arm.usd`(rokey10_b2_3rd_project PR #29)와 같은 값이다.
+> - `model.ARM_FORWARD = .25`: 주차 위치(월드 원점)는 그대로 두고 `TABLE_CENTER`·`PART_CENTER`, `pick_place.py`의 트레이 preset·카메라 survey 자세를 같은 만큼 앞으로 옮겼다. Nav2 맵의 작업대 영역은 `TABLE_CENTER`에서 따라온다.
+> - 재검증 완료: `record_pick` 기본 파지 (Gazebo 139.1 mm, 베이스 이동 0.06 mm) · 같은 궤적 MuJoCo 5/5 (138.2 mm). `reference/trajectory.json`·`gazebo.json`·`mujoco.json` 교체.
+> - 미재검증: `testbed.launch.py` 시나리오(Nav2·adapter Pick/Place·RGB-D), `camera:=true`, Isaac 브리지. 아래 본문과 `reference/testbed_validation.json`은 12/11 중앙 장착 기준이다.
+
 ## 1. 저장소 상태와 문서
 
 | 항목 | 확인 결과 |
